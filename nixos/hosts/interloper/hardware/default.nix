@@ -10,4 +10,7 @@
 
   powerManagement.enable = true;
   hardware.enableRedistributableFirmware = lib.mkDefault true;
+
+  hardware.sensor.iio.enable = true;
+  services.libinput.enable = true;
 }
