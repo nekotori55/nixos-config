@@ -23,7 +23,7 @@ in
       # };
     };
     services = {
-      # agenix.enable = true;
+      agenix.enable = true;
       agenix.install-cli = true;
 
       ssh.enable = true;
