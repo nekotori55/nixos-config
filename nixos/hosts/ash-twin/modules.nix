@@ -24,7 +24,7 @@ in
         };
         dnd-tools.enable = true;
         # wireshark.enable = true;
-        # gnome-boxes.enable = true;
+        gnome-boxes.enable = true;
       };
     };
     services = {

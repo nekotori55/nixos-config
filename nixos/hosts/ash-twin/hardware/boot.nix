@@ -62,10 +62,6 @@
     ];
 
     # love nvidia
-    initrd.kernelModules = [
-      "nvidia"
-      "nvidia_drm"
-    ];
 
   };
 

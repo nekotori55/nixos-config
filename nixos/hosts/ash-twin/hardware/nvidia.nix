@@ -75,4 +75,11 @@
     nvitop
     libGL
   ];
+
+  boot.initrd.kernelModules =
+    lib.mkIf (config.modules.services.plymouth.enable && config.hardware.nvidia.enabled)
+      [
+        "nvidia"
+        "nvidia_drm"
+      ];
 }
