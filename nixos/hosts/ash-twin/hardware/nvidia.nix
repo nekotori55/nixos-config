@@ -71,7 +71,7 @@
     wgpu-utils
     mesa
     libglvnd
-    nvtopPackages.full
+    nvtop
     nvitop
     libGL
   ];
