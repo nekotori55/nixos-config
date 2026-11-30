@@ -1,7 +1,12 @@
-{ config, lib, pkgs, ... }:
-let 
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
   inherit (lib) mkIf mkEnableOption;
-in 
+in
 {
   options.modules.session.desktop.plasma = {
     enable = mkEnableOption "Enable kde plasma 6";
@@ -13,5 +18,7 @@ in
     environment.plasma6.excludePackages = with pkgs; [
       # TODO
     ];
+
+    environment.systemPackages = [ pkgs.trashy ];
   };
 }
