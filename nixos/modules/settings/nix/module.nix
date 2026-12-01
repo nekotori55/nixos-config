@@ -41,12 +41,13 @@ in
         # Automatically optimize nix store my removing hard links
         # do it after the gc.
         optimise = {
-          automatic = true;
-          dates = [ "04:00" ];
+          automatic = false;
+          #   dates = [ "04:00" ];
         };
 
-        settings = {
+        gc.automatic = false;
 
+        settings = {
           experimental-features = [
             "nix-command"
             "flakes"
@@ -66,9 +67,9 @@ in
 
           max-jobs = "auto";
 
-          min-free = "${toString (5 * 1024 * 1024 * 1024)}";
-          max-free = "${toString (10 * 1024 * 1024 * 1024)}";
-          auto-optimise-store = true;
+          # min-free = "${toString (5 * 1024 * 1024 * 1024)}";
+          # max-free = "${toString (10 * 1024 * 1024 * 1024)}";
+          auto-optimise-store = false;
 
           substituters = [
             "https://nix-community.cachix.org"

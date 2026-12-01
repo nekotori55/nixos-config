@@ -45,5 +45,10 @@
       url = "github:nix-community/NixOS-WSL/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nix-minecraft = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:Infinidoge/nix-minecraft";
+    };
   };
 }
