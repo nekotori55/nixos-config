@@ -1,15 +1,16 @@
 {
   config,
   lib,
-  modulesPath,
+  pkgs,
   ...
 }:
 {
   virtualisation.vmVariant = {
 
     virtualisation = {
-      memorySize = 1024 * 3;
+      memorySize = 1024 * 4;
       cores = 2;
+      graphics = false;
 
       forwardPorts = [
         # forward local port 2222 -> 22, to ssh into the VM
@@ -24,6 +25,21 @@
           host.port = 25565;
         }
       ];
+    };
+
+    networking.firewall = {
+      allowedTCPPorts = [ 25565 ];
+      allowedUDPPorts = [ 25565 ];
+    };
+
+    systemd.services."serial-getty@ttyS0" = {
+      overrideStrategy = "asDropin";
+      serviceConfig = {
+        ExecStart = [
+          ""
+          "@${pkgs.util-linux}/sbin/agetty agetty --autologin nekotori55 --noclear %I 115200 linux"
+        ];
+      };
     };
   };
 }

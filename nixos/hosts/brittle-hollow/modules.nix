@@ -4,6 +4,7 @@ in
 {
   modules = {
     programs.cli.archive-tools.enable = true;
+    programs.cli.tmux.enable = true;
 
     services = {
       agenix.enable = false;

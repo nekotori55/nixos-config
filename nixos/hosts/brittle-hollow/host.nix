@@ -21,10 +21,7 @@
 
   services.minecraft-servers =
     let
-      modpack = { };
-
-      mcVer = modpack.manifest.versions.minecraft;
-
+      modpack = (pkgs.callPackage ./modpack.nix { });
     in
     {
       enable = true;
@@ -38,11 +35,23 @@
 
       servers.server = {
         enable = true;
-        package = pkgs.fabricServers.fabric-1_18_2;
+        package = pkgs.neoforgeServers.neoforge-26_1_2;
+        restart = "no";
+
+        jvmOpts = "-Xms2G -Xmx2G";
+
+        symlinks = {
+          "mods" = "${modpack}/mods";
+          "datapacks" = "${modpack}/datapacks";
+          "resourcepacks" = "${modpack}/resourcepacks";
+          "shaderpacks" = "${modpack}/shaderpacks";
+        };
+        files = {
+          "config" = "${modpack}/config";
+          "configureddefaults" = "${modpack}/configureddefaults";
+          "server.properties" = "${modpack}/default-server.properties";
+          "kubejs" = "${modpack}/kubejs";
+        };
       };
     };
-
-  environment.systemPackages = with pkgs; [
-    tmux
-  ];
 }
