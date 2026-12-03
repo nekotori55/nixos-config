@@ -18,7 +18,7 @@
       enable = true;
       # enableCryptodisk = true;
       efiSupport = false;
-      device = config.disko.devices.disk.main.device;
+      # device = config.disko.devices.disk.main.device;
     };
   };
 }

@@ -2,33 +2,33 @@
   disko.devices = {
     disk.main = {
       type = "disk";
-      device = "/dev/vda";
+      device = "/dev/sda";
       content = {
         type = "gpt";
         partitions = {
-          # MBR = {
-          #   type = "EF02"; # for grub MBR
-          #   size = "1M";
-          #   priority = 1; # Needs to be first partition
-          # };
-          ESP = {
-            type = "EF00";
-            size = "500M";
-            content = {
-              type = "filesystem";
-              format = "vfat";
-              mountpoint = "/boot";
-              mountOptions = [ "umask=0077" ];
-            };
+          MBR = {
+            type = "EF02"; # for grub MBR
+            size = "1M";
+            priority = 1; # Needs to be first partition
           };
-          # boot = {
+          # ESP = {
+          #   type = "EF00";
           #   size = "500M";
           #   content = {
           #     type = "filesystem";
-          #     format = "ext4";
+          #     format = "vfat";
           #     mountpoint = "/boot";
+          #     mountOptions = [ "umask=0077" ];
           #   };
           # };
+          boot = {
+            size = "500M";
+            content = {
+              type = "filesystem";
+              format = "ext4";
+              mountpoint = "/boot";
+            };
+          };
           nixos = {
             size = "100%";
             content = {

@@ -15,6 +15,12 @@
           User = "nekotori55";
           Port = 32233;
         };
+
+        "brittle-hollow.local" = {
+          HostName = "brittle-hollow.local";
+          User = "nekotori55";
+          Port = 32233;
+        };
       };
     };
   };
