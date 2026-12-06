@@ -37,7 +37,7 @@
               settings.allowDiscards = true; # for SSD
               # settings.fallbackToPassword  true;
               # passwordFile = "/tmp/disk.key";
-              # settings.keyFile = "/tmp/disk.key";
+              settings.keyFile = "/cryptkey";
               extraFormatArgs = [ "--pbkdf-memory 32768" ];
               content = {
                 type = "filesystem";

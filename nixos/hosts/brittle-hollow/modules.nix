@@ -7,7 +7,7 @@ in
     programs.cli.tmux.enable = true;
 
     services = {
-      agenix.enable = false;
+      agenix.enable = true;
 
       fail2ban.enable = true;
       ssh = {

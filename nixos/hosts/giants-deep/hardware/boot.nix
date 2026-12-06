@@ -11,6 +11,15 @@
       "sd_mod"
       "sr_mod"
     ];
+
+    secrets = {
+      "/cryptkey" = "/boot/cryptkey";
+    };
+
+    # luks.devices."crypted" = {
+    #   device = "/dev/vda3";
+    #   keyFile = "/boot/cryptkey";
+    # };
   };
 
   boot.loader = {

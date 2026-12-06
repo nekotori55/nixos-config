@@ -68,11 +68,14 @@
         };
 
         whitelist = {
+          "kefrnik" = "cf01d3a8-4e2d-42eb-af56-71aafc11561b";
+          "W1eEz" = "b4b1e877-4a01-4f89-908a-8a8c34407865";
+          "LolikOF" = "b0585929-5785-475d-aae3-66b018868a9e";
         }
         // operators;
 
         operators = {
-          "kefrnik" = "cf01d3a8-4e2d-42eb-af56-71aafc11561b";
+          # "kefrnik" = "cf01d3a8-4e2d-42eb-af56-71aafc11561b";
         };
 
       };
@@ -90,5 +93,44 @@
         # publish-workstation = true;
       };
     };
+  };
+
+  services.frp.instances.minecraft = {
+    enable = true;
+    role = "client";
+
+    environmentFiles = [
+      config.age.secrets."minecraft".path
+    ];
+
+    settings = {
+      serverAddr = "nekotori55.space";
+      serverPort = 7000;
+
+      auth = {
+        method = "token";
+        token = "{{ .Envs.FRPTOKEN }}";
+      };
+
+      proxies = [
+        {
+          name = "minecraft-java";
+          type = "tcp";
+          localIP = "127.0.0.1";
+          localPort = 25565;
+          remotePort = 25565;
+        }
+      ];
+    };
+  };
+
+  # networking.firewall.allowedTCPPorts = [
+  # 7000
+  # 25565
+  # ];
+
+  modules.services.agenix.secrets."minecraft" = {
+    file = "minecraft.age";
+    mode = "400";
   };
 }
