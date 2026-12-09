@@ -2,6 +2,7 @@
   inputs,
   lib,
   self,
+  withSystem,
   ...
 }:
 let
@@ -41,6 +42,14 @@ in
     inputs.nixpkgs.lib.nixosSystem {
       modules = [
         entrypoint
+
+        # Use configured nixpkgs
+        ({ config, ... }: {
+          nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system (
+            { pkgs, ... }:
+            pkgs
+          );
+        })
       ]
       ++ (collectPaths modulesPath moduleEntrypointName);
 

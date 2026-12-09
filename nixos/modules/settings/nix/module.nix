@@ -16,7 +16,6 @@ in
   # a lot of stuff taken from and explained here
   # https://github.com/NotAShelf/nyx/blob/d407b4d6e5ab7f60350af61a3d73a62a5e9ac660/modules/core/common/system/nix/module.nix#L210
   config = mkIf config.modules.settings.nix.enable {
-    nixpkgs.config.allowUnfree = mkDefault true;
     nix =
       let
         mappedRegistry = lib.pipe inputs [

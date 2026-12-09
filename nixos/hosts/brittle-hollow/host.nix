@@ -38,7 +38,7 @@
         package = pkgs.neoforgeServers.neoforge-26_1_2;
         restart = "no";
 
-        jvmOpts = "-Xms2G -Xmx4G";
+        jvmOpts = "-Dfml.readTimeout=180 -Dfml.loginTimeout=180 -Xms2G -Xmx4G";
 
         symlinks = {
           "mods" = "${modpack}/mods";
@@ -65,6 +65,7 @@
           sync-chunk-writes = false;
           max-tick-time = 180000;
           spawn-protection = 0;
+          read-timeout = 120;
         };
 
         whitelist = {

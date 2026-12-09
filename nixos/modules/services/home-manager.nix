@@ -1,4 +1,10 @@
-{ config, lib, inputs, hostname, ... }:
+{
+  config,
+  lib,
+  inputs,
+  hostname,
+  ...
+}:
 let
   inherit (lib) mkIf mkEnableOption mkOption;
 
@@ -16,9 +22,7 @@ in
   imports = [
     inputs.home-manager.nixosModules.home-manager
 
-    (lib.mkAliasOptionModule
-      [ "modules" "services" "home-manager" "users" ]
-      [ "home-manager" "users" ])
+    (lib.mkAliasOptionModule [ "modules" "services" "home-manager" "users" ] [ "home-manager" "users" ])
   ];
 
   options.modules.services.home-manager = {

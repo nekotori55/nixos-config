@@ -2,18 +2,21 @@
 {
   perSystem =
     {
-      config,
       system,
       ...
     }:
     {
-      legacyPackages = import inputs.nixpkgs {
+      _module.args.pkgs = import inputs.nixpkgs {
         inherit system;
         config = {
           allowUnfree = true;
         };
-      };
 
-      _module.args.pkgs = config.legacyPackages;
+        overlays = [
+          (final: prev: {
+
+          })
+        ];
+      };
     };
 }

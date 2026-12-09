@@ -15,7 +15,7 @@ stdenvNoCC.mkDerivation rec {
     url = "https://api.feed-the-beast.com/v1/modpacks/public/modpack/${pack-id}/${version-id}/server/linux";
     hash = "sha256-z0c88MtA3HOKTeJml/88NQgfo+oM34b0Cl9UCGFt4ZY=";
     executable = true;
-    downloadToTemp = true;
+    # downloadToTemp = true;
   };
 
   dontUnpack = true;

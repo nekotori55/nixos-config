@@ -10,11 +10,7 @@ let
 
   cfg = config.modules.programs.gui.social;
 
-  discord-with-vencord = (
-    pkgs.discord.override {
-      withVencord = false;
-    }
-  );
+  discord-with-vencord = (pkgs.discord);
 in
 {
   options.modules.programs.gui.social = {
