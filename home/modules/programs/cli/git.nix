@@ -16,8 +16,12 @@
           unhide = "update-index --no-assume-unchanged";
         };
       };
-      
+
       lfs.enable = true;
+
+      ignores = [
+        "**/.directory"
+      ];
     };
 
     programs.delta = {
