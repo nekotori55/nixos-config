@@ -6,6 +6,7 @@
 let
   pack-id = "135";
   version-id = "100634";
+  dversion = version-id;
 in
 stdenvNoCC.mkDerivation rec {
   pname = "ftb-modpack-${pack-id}";
@@ -25,7 +26,7 @@ stdenvNoCC.mkDerivation rec {
 
   buildPhase = ''
     mkdir modpack
-    $src -pack ${pack-id} -version ${version-id} -auto -just-files -accept-eula -no-colours -dir ./modpack
+    $src -pack ${pack-id} -version ${dversion} -auto -just-files -accept-eula -no-colours -dir ./modpack
   '';
 
   installPhase = ''
