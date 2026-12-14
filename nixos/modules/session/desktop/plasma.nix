@@ -19,6 +19,9 @@ in
       # TODO
     ];
 
-    environment.systemPackages = [ pkgs.trashy ];
+    environment.systemPackages = [
+      pkgs.trashy
+      pkgs.kdePackages.dolphin-plugins
+    ];
   };
 }

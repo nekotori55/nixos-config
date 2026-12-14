@@ -55,7 +55,6 @@ in
 
     };
 
-
     home.packages = (
       optionals cfg.enableNixSupport [
         pkgs.nil
