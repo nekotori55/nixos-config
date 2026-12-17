@@ -71,13 +71,15 @@ in
           auto-optimise-store = false;
 
           substituters = [
-            # "https://nix-community.cachix.org"
+            "https://nix-community.cachix.org"
             "https://nixpkgs-unfree.cachix.org"
+            "https://nekotori55.cachix.org"
           ];
 
           trusted-public-keys = [
-            # "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+            "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
             "nixpkgs-unfree.cachix.org-1:hqvoInulhbV4nJ9yJOEr+4wxhDV4xq2d1DK7S6Nj6rs="
+            "nekotori55.cachix.org-1:i3eGBunfucVSH62R9Y/NO5pO20PtBqwTseejPTPzPfI="
           ];
         };
       };

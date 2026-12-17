@@ -29,8 +29,8 @@
       openFirewall = true;
 
       managementSystem = {
-        tmux.enable = false;
-        systemd-socket.enable = true;
+        tmux.enable = true;
+        # systemd-socket.enable = true;
       };
 
       servers.server = rec {
@@ -133,5 +133,9 @@
   modules.services.agenix.secrets."minecraft" = {
     file = "minecraft.age";
     mode = "400";
+  };
+
+  users.users.${config.modules.settings.default-user.username} = {
+    extraGroups = [ "minecraft" ];
   };
 }
