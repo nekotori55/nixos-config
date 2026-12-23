@@ -60,7 +60,7 @@
           simulation-distance = 10;
           view-distance = 10;
           white-list = true;
-          max-players = 3;
+          max-players = 5;
           enable-command-block = true;
           sync-chunk-writes = false;
           max-tick-time = 180000;
@@ -72,6 +72,7 @@
           "kefrnik" = "cf01d3a8-4e2d-42eb-af56-71aafc11561b";
           "W1eEz" = "b4b1e877-4a01-4f89-908a-8a8c34407865";
           "LolikOF" = "b0585929-5785-475d-aae3-66b018868a9e";
+          "CoolichWithYou" = "8ae23224-9821-4985-a9fc-b2981e0be784";
         }
         // operators;
 
