@@ -25,8 +25,7 @@ in
     home.packages =
       [ ]
       ++ (lib.optional cfg.vscode.enable pkgs.vscode-fhs)
-      ++ (lib.optional cfg.jetbrains.idea.enable pkgs.jetbrains.idea)
-      ++ (lib.optional cfg.jetbrains.pycharm.enable pkgs.jetbrains.pycharm)
-      ;
+      ++ (lib.optional cfg.jetbrains.idea.enable pkgs.intellij-idea)
+      ++ (lib.optional cfg.jetbrains.pycharm.enable pkgs.pycharm);
   };
 }
