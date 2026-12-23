@@ -21,8 +21,11 @@ in
       cc = "configdir";
       home = "cd ~/.config/nixos/home; hx ./home.nix";
       hostconfig = "cd ~/.config/nixos/nixos/hosts/${hostname}; hx ./host.nix";
-      servconfig = "cd ~/.config/nixos/nixos/hosts/giants-deep; hx ./host.nix";
+      h = "hostconfig";
       hh = "cd ${hosts}; hx .";
+
+      # useful aliases
+      tmpd = "cd `mktemp -d`";
 
       # nix dev aliases
       dev = "nix develop";
@@ -32,12 +35,6 @@ in
       gg = "git status";
       gd = "git diff";
       gds = "git diff --staged";
-      gr = "git restore --staged";
-
-      # config deployment aliases
-      deploy = "nh os switch --target-host nekotori55.space -H giants-deep --impure";
-      deploy-test = "nh os test --target-host nekotori55.space giants-deep --impure";
-      deploy-boot = "nh os boot --target-host nekotori55.space giants-deep --impure";
     };
   };
 }
