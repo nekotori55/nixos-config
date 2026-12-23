@@ -5,7 +5,7 @@
   };
 
   config = lib.mkIf config.modules.settings.ssh.enable {
-    programs.ssh = {
+    programs.ssh = rec {
       enable = true; # does not enable ssh actually, this is switch for applying settings below
       enableDefaultConfig = false;
 
@@ -14,6 +14,10 @@
           HostName = "nekotori55.space";
           User = "nekotori55";
           Port = 32233;
+        };
+
+        "brittle-hollow" = settings."brittle-hollow.local" // {
+          HostName = "brittle-hollow";
         };
 
         "brittle-hollow.local" = {
