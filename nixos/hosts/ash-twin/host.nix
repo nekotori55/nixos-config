@@ -55,6 +55,7 @@
   environment.systemPackages = with pkgs; [
     qbittorrent
     btop
+    cachix
   ];
 
   environment.sessionVariables = {
