@@ -3,6 +3,7 @@
   imports = [
     ./hardware
     ./modules.nix
+    ./tablet-mode.nix
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";
