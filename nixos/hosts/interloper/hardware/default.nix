@@ -6,6 +6,7 @@
     ./boot.nix
     ./audio.nix
     ./kernel.nix
+    ./touchpad.nix
   ];
 
   powerManagement.enable = true;
