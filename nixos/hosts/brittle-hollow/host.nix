@@ -10,6 +10,9 @@
     ./hardware
     ./modules.nix
     inputs.nix-minecraft.nixosModules.minecraft-servers
+
+    ./debug.nix
+    ./proxy.nix
   ];
 
   nixpkgs.overlays = [
@@ -36,9 +39,9 @@
       servers.server = rec {
         enable = true;
         package = pkgs.neoforgeServers.neoforge-26_1_2;
-        restart = "no";
+        restart = "on-failure";
 
-        jvmOpts = "-Dfml.readTimeout=180 -Dfml.loginTimeout=180 -Xms2G -Xmx4G";
+        jvmOpts = "-Dfml.readTimeout=180 -Dfml.loginTimeout=180 -Xms2G -Xmx4G -DsocksProxyHost=127.0.0.1 -DsocksProxyPort=10808";
 
         symlinks = {
           "mods" = "${modpack}/mods";
@@ -84,7 +87,7 @@
     };
 
   services.avahi = {
-    enable = true;
+    enable = false;
     nssmdns4 = true;
     openFirewall = true;
 
@@ -102,7 +105,7 @@
     role = "client";
 
     environmentFiles = [
-      config.age.secrets."minecraft".path
+      config.age.secrets."frp-token".path
     ];
 
     settings = {
@@ -126,13 +129,8 @@
     };
   };
 
-  # networking.firewall.allowedTCPPorts = [
-  # 7000
-  # 25565
-  # ];
-
-  modules.services.agenix.secrets."minecraft" = {
-    file = "minecraft.age";
+  modules.services.agenix.secrets."frp-token" = {
+    file = "brittle-hollow/frp-token.age";
     mode = "400";
   };
 

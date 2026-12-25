@@ -7,4 +7,6 @@
     ./networking.nix
     ./vmvariant.nix
   ];
+
+  hardware.enableRedistributableFirmware = true;
 }

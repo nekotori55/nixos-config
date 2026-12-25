@@ -19,7 +19,7 @@
     role = "server";
 
     environmentFiles = [
-      config.age.secrets."minecraft".path
+      config.age.secrets."brittle-hollow/minecraft".path
     ];
 
     settings = {

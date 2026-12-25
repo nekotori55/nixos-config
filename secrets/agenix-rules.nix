@@ -2,14 +2,12 @@ let
   ssh-keys = import ../keys.nix;
 
   inherit (ssh-keys) workstations servers;
-  inherit (workstations)
-    ash-twin
-    interloper
-    brittle-hollow
-    ember-twin
-    ;
+  inherit (workstations) ash-twin interloper;
+
+  workstationKeys = builtins.attrValues workstations;
 in
 {
+  # TODO move passwords to per-host secrets folder
   # Host passwords
   "passwords/ash-twin.age".publicKeys = [
     ash-twin
@@ -18,8 +16,9 @@ in
     interloper
     ash-twin
   ];
+
   "passwords/brittle-hollow.age".publicKeys = [
-    brittle-hollow
+    servers.brittle-hollow
     ash-twin
   ];
   "passwords/giants-deep.age".publicKeys = [
@@ -28,10 +27,16 @@ in
   ];
 
   # Personal services passwords
-  "passwords/syncthing.age".publicKeys = workstations;
-  "minecraft.age".publicKeys = [
-    ash-twin
-    brittle-hollow
+  "passwords/syncthing.age".publicKeys = workstationKeys;
+
+  "brittle-hollow/xray.age".publicKeys = [
+    servers.brittle-hollow
+  ]
+  ++ workstationKeys;
+
+  "brittle-hollow/frp-token.age".publicKeys = [
+    servers.brittle-hollow
     servers.giants-deep
-  ];
+  ]
+  ++ workstationKeys;
 }
