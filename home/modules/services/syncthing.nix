@@ -35,14 +35,14 @@ in
     };
 
     modules.services.agenix.secrets."syncthing" = {
-      file = "passwords/syncthing.age";
+      file = "ash-twin/syncthing.age";
       mode = "400";
     };
 
     assertions = [
       {
         assertion = config.modules.services.agenix.enable;
-        message = "agenix is required for syncthing module"; 
+        message = "agenix is required for syncthing module";
       }
     ];
   };

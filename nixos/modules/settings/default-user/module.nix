@@ -51,7 +51,7 @@ in
     };
 
     modules.services.agenix.secrets."${hostname}-password" = {
-      file = "passwords/${hostname}.age";
+      file = "${hostname}/password.age";
     };
 
     services.displayManager = mkIf cfg.autologin {

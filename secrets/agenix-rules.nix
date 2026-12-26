@@ -1,42 +1,46 @@
 let
+  lib = (import <nixpkgs> { }).lib;
+
   ssh-keys = import ../keys.nix;
 
   inherit (ssh-keys) workstations servers;
-  inherit (workstations) ash-twin interloper;
 
   workstationKeys = builtins.attrValues workstations;
+
+  authorityKeys = lib.flatten [
+    workstationKeys
+  ];
+
+  addKeys = k: lib.unique (k ++ authorityKeys);
 in
 {
   # TODO move passwords to per-host secrets folder
-  # Host passwords
-  "passwords/ash-twin.age".publicKeys = [
-    ash-twin
-  ];
-  "passwords/interloper.age".publicKeys = [
-    interloper
-    ash-twin
+  "ash-twin/password.age".publicKeys = addKeys [
+    workstations.ash-twin
   ];
 
-  "passwords/brittle-hollow.age".publicKeys = [
+  "ash-twin/syncthing.age".publicKeys = addKeys [
+    workstations.ash-twin
+  ];
+
+  "interloper/password.age".publicKeys = addKeys [
+    workstations.interloper
+  ];
+
+  "brittle-hollow/password.age".publicKeys = addKeys [
     servers.brittle-hollow
-    ash-twin
-  ];
-  "passwords/giants-deep.age".publicKeys = [
-    ash-twin
-    servers.giants-deep
   ];
 
-  # Personal services passwords
-  "passwords/syncthing.age".publicKeys = workstationKeys;
-
-  "brittle-hollow/xray.age".publicKeys = [
+  "brittle-hollow/xray.age".publicKeys = addKeys [
     servers.brittle-hollow
-  ]
-  ++ workstationKeys;
+  ];
 
-  "brittle-hollow/frp-token.age".publicKeys = [
+  "brittle-hollow/frp-token.age".publicKeys = addKeys [
     servers.brittle-hollow
     servers.giants-deep
-  ]
-  ++ workstationKeys;
+  ];
+
+  "giants-deep/password.age".publicKeys = addKeys [
+    servers.giants-deep
+  ];
 }
