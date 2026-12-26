@@ -4,11 +4,21 @@
   pkgs,
   ...
 }:
+let
+  inherit (lib) mkForce;
+in
 {
   virtualisation.vmVariant = {
+    networking.hostName = mkForce "brittle-hollow-vm";
+
+    services.xray.enable = mkForce false;
+    services.frp.instances.minecraft.enable = mkForce false;
+
+    users.users.nekotori55.hashedPasswordFile = mkForce null;
+    users.users.nekotori55.password = mkForce "vm";
 
     virtualisation = {
-      memorySize = 1024 * 4;
+      memorySize = 1024 * 8;
       cores = 2;
       graphics = false;
 
