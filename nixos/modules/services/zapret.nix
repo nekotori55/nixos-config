@@ -3,8 +3,7 @@
   config,
   inputs,
   ...
-}:
-{
+}: {
   imports = [
     inputs.zapret.nixosModules.withTestTools
   ];

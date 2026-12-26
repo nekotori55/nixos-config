@@ -1,8 +1,4 @@
-{
-  config,
-  ...
-}:
-{
+{config, ...}: {
   services.xray = {
     enable = true;
     settingsFile = config.age.secrets."xray".path;

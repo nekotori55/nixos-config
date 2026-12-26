@@ -1,5 +1,8 @@
-{ config, lib, ... }:
 {
+  config,
+  lib,
+  ...
+}: {
   options.modules.settings.ssh = {
     enable = lib.mkEnableOption "Enable ssh custom settings";
   };
@@ -16,9 +19,11 @@
           Port = 32233;
         };
 
-        "brittle-hollow" = settings."brittle-hollow.local" // {
-          HostName = "brittle-hollow";
-        };
+        "brittle-hollow" =
+          settings."brittle-hollow.local"
+          // {
+            HostName = "brittle-hollow";
+          };
 
         "brittle-hollow.local" = {
           HostName = "brittle-hollow.local";

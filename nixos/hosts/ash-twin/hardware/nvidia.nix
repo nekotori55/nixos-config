@@ -3,8 +3,7 @@
   pkgs,
   config,
   ...
-}:
-{
+}: {
   services.xserver.videoDrivers = [
     "nvidia"
   ];
@@ -57,7 +56,6 @@
       amdgpuBusId = "PCI:5:0:0";
       nvidiaBusId = "PCI:1:0:0";
     };
-
   };
 
   environment.systemPackages = with pkgs; [
@@ -78,8 +76,8 @@
 
   boot.initrd.kernelModules =
     lib.mkIf (config.modules.services.plymouth.enable && config.hardware.nvidia.enabled)
-      [
-        "nvidia"
-        "nvidia_drm"
-      ];
+    [
+      "nvidia"
+      "nvidia_drm"
+    ];
 }

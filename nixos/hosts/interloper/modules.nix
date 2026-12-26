@@ -1,8 +1,6 @@
-{ config, ... }:
-let
+{config, ...}: let
   username = "nekotori55";
-in
-{
+in {
   modules = {
     programs = {
       cli = {

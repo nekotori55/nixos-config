@@ -3,13 +3,11 @@
   lib,
   pkgs,
   ...
-}:
-let
+}: let
   inherit (lib) mkIf mkEnableOption optionals;
 
   cfg = config.modules.programs.cli.helix;
-in
-{
+in {
   options.modules.programs.cli.helix = {
     enable = mkEnableOption "Enable helix editor";
     enableNixSupport = mkEnableOption "install nil, nixd, nixfmt as language servers and configure helix";
@@ -23,12 +21,12 @@ in
 
       languages = {
         language =
-          [ ]
+          []
           ++ (optionals cfg.enableNixSupport [
             {
               name = "nix";
               auto-format = true;
-              formatter.command = "nixfmt";
+              formatter.command = "alejandra";
               language-servers = [
                 "nixd"
                 "nil"
@@ -52,14 +50,13 @@ in
         };
         theme = "dark-synthwave";
       };
-
     };
 
     home.packages = (
       optionals cfg.enableNixSupport [
         pkgs.nil
         pkgs.nixd
-        pkgs.nixfmt
+        pkgs.alejandra
       ]
     );
   };

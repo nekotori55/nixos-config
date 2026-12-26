@@ -2,19 +2,17 @@
   config,
   lib,
   ...
-}:
-let
+}: let
   inherit (lib) mkOption mkEnableOption mkIf;
-  inherit (lib.types)
+  inherit
+    (lib.types)
     listOf
     str
     package
     ;
 
   cfg = config.modules.services.plymouth;
-
-in
-{
+in {
   options.modules.services.plymouth = {
     enable = mkEnableOption "plymouth, boot animation";
     theme = mkOption {

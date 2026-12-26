@@ -3,9 +3,15 @@
   lib,
   inputs,
   ...
-}:
-let
-  inherit (lib) mkIf mkEnableOption mkOption mapAttrs mkMerge;
+}: let
+  inherit
+    (lib)
+    mkIf
+    mkEnableOption
+    mkOption
+    mapAttrs
+    mkMerge
+    ;
   inherit (lib.types) bool attrsOf attrs;
 
   cfg = config.modules.services.agenix;
@@ -15,8 +21,7 @@ let
   secretDefaults = {
     mode = "400";
   };
-in
-{
+in {
   imports = [
     inputs.agenix.homeManagerModules.default
   ];
@@ -32,22 +37,20 @@ in
 
   config = mkMerge [
     (mkIf cfg.enable {
-      age.identityPaths =
-      [
+      age.identityPaths = [
         "/home/${config.home.username}/.ssh/id_ed25519"
       ];
 
-      age.secrets = mapAttrs (
-        name: value: 
-          secretDefaults 
-          // value 
-          // { file = "${secretsPath}/${value.file}";}
-        ) cfg.secrets;
-
+      age.secrets =
+        mapAttrs
+        (
+          name: value: secretDefaults // value // {file = "${secretsPath}/${value.file}";}
+        )
+        cfg.secrets;
     })
 
     (mkIf (!cfg.enable) {
-      age.secrets = lib.mkForce { };
+      age.secrets = lib.mkForce {};
     })
   ];
 }

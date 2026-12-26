@@ -1,10 +1,13 @@
-{ config, lib, pkgs, ... }:
-let
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: let
   inherit (lib) mkIf mkEnableOption;
 
   cfg = config.modules.programs.cli.tmux;
-in
-{
+in {
   options.modules.programs.cli.tmux = {
     enable = mkEnableOption "terminal multiplexer";
     autostart = mkEnableOption "start in bash (requires home manager bash module)";
@@ -22,7 +25,7 @@ in
         set -g mouse on
       '';
 
-      plugins = [ pkgs.tmuxPlugins.better-mouse-mode ];    
+      plugins = [pkgs.tmuxPlugins.better-mouse-mode];
     };
   };
 }

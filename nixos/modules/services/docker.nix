@@ -1,8 +1,9 @@
-{ config, lib, ... }:
-let
-
-in
 {
+  config,
+  lib,
+  ...
+}: let
+in {
   options.modules.services.docker.enable = lib.mkEnableOption "docker";
 
   config = lib.mkIf config.modules.services.docker.enable {
@@ -12,10 +13,12 @@ in
         enable = true;
         setSocketVariable = true;
 
-        daemon.settings.dns = [ "1.1.1.1" "8.8.8.8" ];
+        daemon.settings.dns = [
+          "1.1.1.1"
+          "8.8.8.8"
+        ];
         # registry-mirrors = [ "https://mirror.gcr.io" ];
       };
     };
   };
-    
 }

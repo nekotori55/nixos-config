@@ -3,9 +3,7 @@
   pkgs,
   lib,
   ...
-}:
-{
-
+}: {
   services.nginx = {
     enable = true;
     recommendedProxySettings = true;
@@ -20,8 +18,8 @@
     #     locations = {
     #       "/.well-known/acme-challenge/" = {
     #         extraConfig = ''allow all;'';
-    #     }; 
-        
+    #     };
+
     #     # extraConfig = ''
     #     #   deny all;
     #     # '';

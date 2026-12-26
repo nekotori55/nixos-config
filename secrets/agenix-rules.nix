@@ -1,5 +1,5 @@
 let
-  lib = (import <nixpkgs> { }).lib;
+  lib = (import <nixpkgs> {}).lib;
 
   ssh-keys = import ../keys.nix;
 
@@ -12,8 +12,7 @@ let
   ];
 
   addKeys = k: lib.unique (k ++ authorityKeys);
-in
-{
+in {
   # TODO move passwords to per-host secrets folder
   "ash-twin/password.age".publicKeys = addKeys [
     workstations.ash-twin

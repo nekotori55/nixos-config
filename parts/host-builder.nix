@@ -4,8 +4,7 @@
   self,
   withSystem,
   ...
-}:
-let
+}: let
   # lib shortcut
   fs = lib.fileset;
   inherit (lib) mapAttrs listToAttrs removeSuffix;
@@ -24,10 +23,12 @@ let
   collectPaths = path: filename: toList (fileFilter (file: file.name == filename) path);
 
   hosts = listToAttrs (
-    lib.map (hostFile: {
+    lib.map
+    (hostFile: {
       name = baseNameOf (removeSuffix hostEntrypointName (toString hostFile));
       value = hostFile;
-    }) (collectPaths hostsPath hostEntrypointName)
+    })
+    (collectPaths hostsPath hostEntrypointName)
   );
 
   # settings
@@ -35,32 +36,35 @@ let
   hostsPath = flakeRoot + /nixos/hosts;
   moduleEntrypointName = "module.nix";
   modulesPath = flakeRoot + /nixos/modules;
-in
-{
-  flake.nixosConfigurations = mapAttrs (
-    host: entrypoint:
-    inputs.nixpkgs.lib.nixosSystem {
-      modules = [
-        entrypoint
+in {
+  flake.nixosConfigurations =
+    mapAttrs
+    (
+      host: entrypoint:
+        inputs.nixpkgs.lib.nixosSystem {
+          modules =
+            [
+              entrypoint
 
-        # Use configured nixpkgs
-        ({ config, ... }: {
-          nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system (
-            { pkgs, ... }:
-            pkgs
-          );
-        })
-      ]
-      ++ (collectPaths modulesPath moduleEntrypointName);
+              # Use configured nixpkgs
+              ({config, ...}: {
+                nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system (
+                  {pkgs, ...}:
+                    pkgs
+                );
+              })
+            ]
+            ++ (collectPaths modulesPath moduleEntrypointName);
 
-      specialArgs = {
-        inherit inputs;
+          specialArgs = {
+            inherit inputs;
 
-        hostname = host;
+            hostname = host;
 
-        # pass reference to this flake
-        self = inputs.self;
-      };
-    }
-  ) hosts;
+            # pass reference to this flake
+            self = inputs.self;
+          };
+        }
+    )
+    hosts;
 }

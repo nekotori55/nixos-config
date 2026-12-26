@@ -3,11 +3,9 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   inherit (lib) mkIf mkEnableOption;
-in
-{
+in {
   options.modules.services.kde-connect = {
     enable = mkEnableOption "kde connect";
   };

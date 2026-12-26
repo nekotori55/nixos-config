@@ -3,8 +3,7 @@
   lib,
   inputs,
   ...
-}:
-let
+}: let
   inherit (lib) mkOption mkEnableOption mkIf;
   inherit (lib) mapAttrsToList;
   inherit (lib.types) listOf str bool;
@@ -13,8 +12,7 @@ let
 
   ssh-keys-attrs = import "${inputs.self}/keys.nix";
   ssh-keys = mapAttrsToList (n: v: v) ssh-keys-attrs.workstations;
-in
-{
+in {
   options.modules.services.ssh = {
     enable = mkEnableOption "SSHD daemon";
 
@@ -36,8 +34,7 @@ in
         PermitRootLogin = "no";
       };
 
-      ports = lib.mkForce [ 32233 ];
+      ports = lib.mkForce [32233];
     };
-
   };
 }

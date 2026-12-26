@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   boot = {
     loader = {
       # grub = {
@@ -62,7 +61,6 @@
     ];
 
     # love nvidia
-
   };
 
   system.activationScripts = {
@@ -74,20 +72,18 @@
     };
   };
 
-  environment.systemPackages =
-    let
-      reboot-to-windows = pkgs.writeShellScriptBin "reboot-to-windows" ''
-        bootctl set-oneshot Windows && reboot
-      '';
+  environment.systemPackages = let
+    reboot-to-windows = pkgs.writeShellScriptBin "reboot-to-windows" ''
+      bootctl set-oneshot Windows && reboot
+    '';
 
-      reboot-to-last = pkgs.writeShellScriptBin "reboot-to-last" ''
-        TARGET=`bootctl list --json=short | ${pkgs.jq}/bin/jq .[0].id`
-        bootctl set-oneshot $TARGET && reboot
-      '';
-    in
-    [
-      pkgs.sbctl
-      reboot-to-windows
-      reboot-to-last
-    ];
+    reboot-to-last = pkgs.writeShellScriptBin "reboot-to-last" ''
+      TARGET=`bootctl list --json=short | ${pkgs.jq}/bin/jq .[0].id`
+      bootctl set-oneshot $TARGET && reboot
+    '';
+  in [
+    pkgs.sbctl
+    reboot-to-windows
+    reboot-to-last
+  ];
 }

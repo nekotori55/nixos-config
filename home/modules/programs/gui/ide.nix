@@ -3,15 +3,11 @@
   lib,
   pkgs,
   ...
-}:
-let
-
+}: let
   inherit (lib) mkEnableOption;
 
   cfg = config.modules.programs.gui.ide;
-
-in
-{
+in {
   options.modules.programs.gui.ide = {
     enable = mkEnableOption "IDE's";
     vscode.enable = mkEnableOption "vscode-fhs";
@@ -23,7 +19,7 @@ in
 
   config = lib.mkIf cfg.enable {
     home.packages =
-      [ ]
+      []
       ++ (lib.optional cfg.vscode.enable pkgs.vscode-fhs)
       ++ (lib.optional cfg.jetbrains.idea.enable pkgs.intellij-idea)
       ++ (lib.optional cfg.jetbrains.pycharm.enable pkgs.pycharm);

@@ -1,5 +1,8 @@
-{ lib, pkgs, ... }:
 {
+  lib,
+  pkgs,
+  ...
+}: {
   imports = [
     ./hardware
     ./modules.nix
@@ -35,7 +38,6 @@
       SOUND_POWER_SAVE_ON_BAT = 0;
       SOUND_POWER_SAVE_CONTROLLER = "N";
     };
-
   };
   powerManagement.enable = true;
   # disable kde power management

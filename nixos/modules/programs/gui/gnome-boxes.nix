@@ -3,19 +3,17 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   inherit (lib) mkEnableOption mkIf;
 
   cfg = config.modules.programs.gui.gnome-boxes;
-in
-{
+in {
   options.modules.programs.gui.gnome-boxes = {
     enable = mkEnableOption "gnome boxes and virt config";
   };
 
   config = mkIf cfg.enable {
-    environment.systemPackages = [ pkgs.gnome-boxes ];
+    environment.systemPackages = [pkgs.gnome-boxes];
 
     virtualisation.libvirtd.enable = true;
   };

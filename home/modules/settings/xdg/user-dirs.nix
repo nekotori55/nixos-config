@@ -3,11 +3,9 @@
   lib,
   config,
   ...
-}:
-let
+}: let
   home = config.home.homeDirectory;
-in
-{
+in {
   options.modules.settings.xdg.user-dirs = {
     enable = lib.mkEnableOption "user-dirs management";
   };
@@ -32,5 +30,5 @@ in
         MISC = "${home}/misc";
       };
     };
-  };  
+  };
 }

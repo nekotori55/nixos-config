@@ -1,19 +1,22 @@
-{ config, lib, pkgs, ... }:
-let
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: let
   inherit (lib) mkEnableOption optional;
   cfg = config.modules.programs.gui.utils;
-in
-{
+in {
   options.modules.programs.gui.utils = {
     enable = mkEnableOption "Utils";
     kcalc.enable = mkEnableOption "KDE calculator";
-    ghostwriter.enable = mkEnableOption "Kde md editor"; 
+    ghostwriter.enable = mkEnableOption "Kde md editor";
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = []
-    ++ optional cfg.kcalc.enable pkgs.kdePackages.kcalc
-    ++ optional cfg.ghostwriter.enable pkgs.kdePackages.ghostwriter
-    ;
+    home.packages =
+      []
+      ++ optional cfg.kcalc.enable pkgs.kdePackages.kcalc
+      ++ optional cfg.ghostwriter.enable pkgs.kdePackages.ghostwriter;
   };
 }

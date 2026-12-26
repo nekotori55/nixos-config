@@ -2,8 +2,7 @@ let
   website-files = ./personal;
 
   target-folder = "/var/www/personal";
-in
-{
+in {
   system.activationScripts = {
     init-site = {
       text = ''

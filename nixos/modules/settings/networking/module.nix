@@ -1,6 +1,10 @@
-{ config, lib, ... }:
-let
-  inherit (lib)
+{
+  config,
+  lib,
+  ...
+}: let
+  inherit
+    (lib)
     mkIf
     mkEnableOption
     mkOption
@@ -9,15 +13,13 @@ let
     types
     ;
 
-  calc-gateway =
-    ip:
+  calc-gateway = ip:
     builtins.concatStringsSep "." (
-      replaceElemAt (splitStringBy (prev: curr: builtins.elem curr [ "." ]) false ip) 3 "1"
+      replaceElemAt (splitStringBy (prev: curr: builtins.elem curr ["."]) false ip) 3 "1"
     );
 
   cfg = config.modules.settings.networking;
-in
-{
+in {
   options.modules.settings.networking = {
     static-ip = {
       enable = mkEnableOption "static ip preconfiguration";

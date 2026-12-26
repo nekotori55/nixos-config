@@ -1,10 +1,12 @@
-{ lib, config, ... }:
-let
+{
+  lib,
+  config,
+  ...
+}: let
   username = config.modules.settings.default-user.username;
 
   cfg = config.modules.programs.cli.nh;
-in
-{
+in {
   options.modules.programs.cli.nh = {
     enable = lib.mkEnableOption "nix helper";
     clean = lib.mkEnableOption "running nh clean weekly";

@@ -3,8 +3,7 @@
   lib,
   pkgs,
   ...
-}:
-let
+}: let
   try-fix-touchpad = ''
     modprobe -r i2c_hid_acpi
     sleep 1
@@ -15,7 +14,6 @@ let
     modprobe i2c_hid_acpi
     sleep 3
   '';
-in
-{
+in {
   powerManagement.powerUpCommands = try-fix-touchpad;
 }

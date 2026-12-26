@@ -1,5 +1,8 @@
-{ config, lib, ... }:
 {
+  config,
+  lib,
+  ...
+}: {
   options.modules.services.throne = {
     enable = lib.mkEnableOption "Enable throne";
   };

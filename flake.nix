@@ -1,8 +1,7 @@
 {
-  outputs =
-    inputs:
-    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = [ "x86_64-linux" ];
+  outputs = inputs:
+    inputs.flake-parts.lib.mkFlake {inherit inputs;} {
+      systems = ["x86_64-linux"];
 
       imports = [
         ./parts
@@ -49,6 +48,11 @@
     nix-minecraft = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:Infinidoge/nix-minecraft";
+    };
+
+    git-hooks = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:cachix/git-hooks.nix";
     };
   };
 }

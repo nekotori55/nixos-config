@@ -38,7 +38,7 @@
               # settings.fallbackToPassword  true;
               # passwordFile = "/tmp/disk.key";
               settings.keyFile = "/cryptkey";
-              extraFormatArgs = [ "--pbkdf-memory 32768" ];
+              extraFormatArgs = ["--pbkdf-memory 32768"];
               content = {
                 type = "filesystem";
                 format = "ext4";

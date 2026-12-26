@@ -1,18 +1,22 @@
-{ lib, config, pkgs, ... }:
-let
-  inherit (lib) mkIf mkEnableOption;
-in
 {
-    options.modules.programs.gui.gaming.steam = {
-        enable = mkEnableOption "Steam, Valve game distribution platform";
-    };
+  lib,
+  config,
+  pkgs,
+  ...
+}: let
+  inherit (lib) mkIf mkEnableOption;
+in {
+  options.modules.programs.gui.gaming.steam = {
+    enable = mkEnableOption "Steam, Valve game distribution platform";
+  };
 
-    config = lib.mkIf config.modules.programs.gui.gaming.steam.enable {
-      programs.steam = {
-        enable = true;
+  config = lib.mkIf config.modules.programs.gui.gaming.steam.enable {
+    programs.steam = {
+      enable = true;
 
-        package = pkgs.steam.override {
-          extraPkgs = pkgs': with pkgs'; [
+      package = pkgs.steam.override {
+        extraPkgs = pkgs':
+          with pkgs'; [
             libxcursor
             libxi
             libxinerama
@@ -24,7 +28,7 @@ in
             libkrb5
             keyutils
           ];
-        };
       };
     };
+  };
 }

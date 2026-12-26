@@ -1,4 +1,4 @@
-{ lib, ... }: {
+{lib, ...}: {
   specialisation.undocked.configuration = {
     # let nh know what specialisation is running currently
     environment.etc."specialisation".text = "undocked";

@@ -3,11 +3,9 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   cfg = config.modules.programs.gui.dnd-tools;
-in
-{
+in {
   options.modules.programs.gui.dnd-tools = {
     enable = lib.mkEnableOption "dnd stuff";
   };
@@ -15,7 +13,7 @@ in
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [
       pkgs.wonderdraft
-      (pkgs.callPackage ./dungeondraft.nix { })
+      (pkgs.callPackage ./dungeondraft.nix {})
     ];
   };
 }

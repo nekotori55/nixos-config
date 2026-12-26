@@ -1,5 +1,8 @@
-{ config, lib, ... }:
 {
+  config,
+  lib,
+  ...
+}: {
   options.modules.programs.cli.git = {
     enable = lib.mkEnableOption "Enable git";
   };

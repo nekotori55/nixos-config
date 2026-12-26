@@ -1,8 +1,10 @@
-{ config, pkgs, ... }:
-let
-  username = "nekotori55";
-in
 {
+  config,
+  pkgs,
+  ...
+}: let
+  username = "nekotori55";
+in {
   modules = {
     programs = {
       cli = {
@@ -47,7 +49,7 @@ in
         themePackages = with pkgs; [
           # By default we would install all themes
           (adi1090x-plymouth-themes.override {
-            selected_themes = [ "abstract_ring" ];
+            selected_themes = ["abstract_ring"];
           })
         ];
       };

@@ -1,5 +1,8 @@
-{ lib, config, ... }:
 {
+  lib,
+  config,
+  ...
+}: {
   options.modules.programs.cli.direnv.enable = lib.mkEnableOption "direnv";
 
   config = lib.mkIf config.modules.programs.cli.direnv.enable {
@@ -9,7 +12,7 @@
       nix-direnv.enable = true;
       silent = true;
     };
-    
+
     programs.git = {
       ignores = [
         ".direnv/"

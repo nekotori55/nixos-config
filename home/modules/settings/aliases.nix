@@ -3,11 +3,9 @@
   lib,
   config,
   ...
-}:
-let
+}: let
   hosts = "~/.config/nixos/nixos/hosts";
-in
-{
+in {
   options.modules.settings.aliases = {
     enable = lib.mkEnableOption "a collection of personal aliases";
   };

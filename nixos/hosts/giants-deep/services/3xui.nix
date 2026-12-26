@@ -2,11 +2,9 @@
   config,
   lib,
   ...
-}:
-let
+}: let
   inherit (lib) mkEnableOption;
-in
-{
+in {
   options.modules.xui = {
     setup-mode = mkEnableOption "open ports for inital setup";
   };
@@ -29,7 +27,7 @@ in
             XRAY_VMESS_AEAD_FORCED = "false";
             XUI_ENABLE_FAIL2BAN = "true";
           };
-          extraOptions = [ "--network=host" ];
+          extraOptions = ["--network=host"];
         };
       };
     };
@@ -80,15 +78,15 @@ in
       };
     };
 
-    networking.firewall.allowedTCPPorts = [
-      2096
-      443
-      80
-    ]
-    ++ lib.optionals config.modules.xui.setup-mode [ 2053 ];
+    networking.firewall.allowedTCPPorts =
+      [
+        2096
+        443
+        80
+      ]
+      ++ lib.optionals config.modules.xui.setup-mode [2053];
   };
 }
-
 # to make it work:
 # get to panel settings
 # setup inbound with fallback

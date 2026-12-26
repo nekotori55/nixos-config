@@ -3,9 +3,9 @@
   lib,
   hostname,
   ...
-}:
-let
-  inherit (lib)
+}: let
+  inherit
+    (lib)
     mkDefault
     mkEnableOption
     mkOption
@@ -17,8 +17,7 @@ let
   agenix-enabled = config.modules.services.agenix.enable;
 
   agenix-password-path = config.age.secrets."${hostname}-password".path;
-in
-{
+in {
   options.modules.settings.default-user = {
     enable = mkEnableOption "default user autocreation";
 
@@ -33,21 +32,22 @@ in
   config = mkIf cfg.enable {
     users = {
       mutableUsers = mkDefault true;
-      users.${cfg.username} = {
-        uid = 1000;
-        isNormalUser = true;
-        extraGroups = [ "wheel" ];
+      users.${cfg.username} =
+        {
+          uid = 1000;
+          isNormalUser = true;
+          extraGroups = ["wheel"];
 
-        openssh.authorizedKeys.keys = config.modules.services.ssh.workstationKeys;
-      }
-      // (lib.optionalAttrs (!agenix-enabled) {
-        password = mkDefault "changeme";
-      })
-      // (lib.optionalAttrs (agenix-enabled) {
-        hashedPasswordFile = agenix-password-path;
-      });
+          openssh.authorizedKeys.keys = config.modules.services.ssh.workstationKeys;
+        }
+        // (lib.optionalAttrs (!agenix-enabled) {
+          password = mkDefault "changeme";
+        })
+        // (lib.optionalAttrs agenix-enabled {
+          hashedPasswordFile = agenix-password-path;
+        });
 
-      groups.${cfg.username} = { };
+      groups.${cfg.username} = {};
     };
 
     modules.services.agenix.secrets."${hostname}-password" = {

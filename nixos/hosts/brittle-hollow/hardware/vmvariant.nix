@@ -3,11 +3,9 @@
   lib,
   pkgs,
   ...
-}:
-let
+}: let
   inherit (lib) mkForce;
-in
-{
+in {
   virtualisation.vmVariant = {
     networking.hostName = mkForce "brittle-hollow-vm";
 
@@ -38,8 +36,8 @@ in
     };
 
     networking.firewall = {
-      allowedTCPPorts = [ 25565 ];
-      allowedUDPPorts = [ 25565 ];
+      allowedTCPPorts = [25565];
+      allowedUDPPorts = [25565];
     };
 
     systemd.services."serial-getty@ttyS0" = {

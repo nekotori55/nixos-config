@@ -2,16 +2,13 @@
   config,
   lib,
   ...
-}:
-let
+}: let
   inherit (lib) mkOption mkEnableOption mkIf;
   inherit (lib) mapAttrsToList;
   inherit (lib.types) listOf str bool;
 
   cfg = config.modules.services.fail2ban;
-
-in
-{
+in {
   options.modules.services.fail2ban = {
     enable = mkEnableOption "fail2ban, service to auto ban probing bots";
   };

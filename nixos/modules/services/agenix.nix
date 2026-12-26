@@ -3,9 +3,16 @@
   lib,
   inputs,
   ...
-}:
-let
-  inherit (lib) mkIf mkEnableOption mkOption optional mapAttrs mkMerge;
+}: let
+  inherit
+    (lib)
+    mkIf
+    mkEnableOption
+    mkOption
+    optional
+    mapAttrs
+    mkMerge
+    ;
   inherit (lib.types) bool attrsOf attrs;
 
   cfg = config.modules.services.agenix;
@@ -24,8 +31,7 @@ let
     group = "root";
     mode = "400";
   };
-in
-{
+in {
   imports = [
     inputs.agenix.nixosModules.default
   ];
@@ -47,22 +53,22 @@ in
 
   config = mkMerge [
     (mkIf cfg.enable {
-      age.identityPaths = [
-        "/etc/ssh/ssh_host_ed25519_key"
-      ]
-      ++ (optional default-user.enabled "/home/${default-user.name}/.ssh/id_ed25519");
+      age.identityPaths =
+        [
+          "/etc/ssh/ssh_host_ed25519_key"
+        ]
+        ++ (optional default-user.enabled "/home/${default-user.name}/.ssh/id_ed25519");
 
-      age.secrets = mapAttrs (
-        name: value: 
-          secretDefaults 
-          // value 
-          // { file = "${secretsPath}/${value.file}";}
-        ) cfg.secrets;
-
+      age.secrets =
+        mapAttrs
+        (
+          name: value: secretDefaults // value // {file = "${secretsPath}/${value.file}";}
+        )
+        cfg.secrets;
     })
 
     (mkIf (!cfg.enable) {
-      age.secrets = lib.mkForce { };
+      age.secrets = lib.mkForce {};
     })
 
     (mkIf (cfg.install-cli) {

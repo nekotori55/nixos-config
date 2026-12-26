@@ -3,11 +3,9 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   inherit (lib) mkIf mkEnableOption;
-in
-{
+in {
   options.modules.services.printing = {
     enable = mkEnableOption "cups and other printing stuff";
   };

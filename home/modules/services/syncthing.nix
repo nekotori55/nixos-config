@@ -2,8 +2,7 @@
   lib,
   config,
   ...
-}:
-let
+}: let
   inherit (lib) mkIf mkEnableOption;
 
   credentials = {
@@ -12,8 +11,7 @@ let
     # TODO: use a default password when agenix is disabled; replace assertion with a warn
     passwordFile = config.age.secrets."syncthing".path;
   };
-in
-{
+in {
   options.modules.services.syncthing = {
     enable = mkEnableOption "syncthing";
   };

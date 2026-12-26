@@ -3,12 +3,10 @@
   lib,
   config,
   ...
-}:
-let
+}: let
   inherit (lib) mkIf mkEnableOption;
   cfg = config.modules.programs.gui.librewolf;
-in
-{
+in {
   options.modules.programs.gui.librewolf.enable = mkEnableOption "enable librewolf";
 
   config = mkIf cfg.enable {

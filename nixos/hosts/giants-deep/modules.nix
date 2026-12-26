@@ -1,7 +1,6 @@
 let
   username = "nekotori55";
-in
-{
+in {
   modules = {
     programs.cli.archive-tools.enable = true;
 

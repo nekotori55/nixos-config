@@ -3,8 +3,7 @@
   lib,
   modulesPath,
   ...
-}:
-{
+}: {
   virtualisation.vmVariant = {
     # imports = [
     #   (modulesPath + "/virtualisation/qemu-vm.nix")
@@ -15,7 +14,7 @@
     #   "-netdev user,id=net0,hostfwd=127.0.0.1:8009-:80,\${QEMU_NET_OPTS:+,$QEMU_NET_OPTS}"
     # ];
 
-    networking.firewall.allowedTCPPorts = [ 80 ];
+    networking.firewall.allowedTCPPorts = [80];
 
     virtualisation.forwardPorts = [
       # forward local port 2222 -> 22, to ssh into the VM
@@ -37,6 +36,5 @@
         host.port = 5081;
       }
     ];
-
   };
 }

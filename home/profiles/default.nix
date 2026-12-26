@@ -1,11 +1,10 @@
-{ config, lib, ...}:
-let
-
-in
 {
-  options.profiles = {
-
-  };
+  config,
+  lib,
+  ...
+}: let
+in {
+  options.profiles = {};
 
   config = {};
 }
