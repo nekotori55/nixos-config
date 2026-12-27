@@ -4,5 +4,6 @@
     ./nginx.nix
     ./website
     ./foundry.nix
+    ./minecraft-frp.nix
   ];
 }

@@ -51,6 +51,7 @@
     };
   };
   powerManagement.enable = true;
+
   # disable kde power management
   services.power-profiles-daemon.enable = false;
 
@@ -62,6 +63,7 @@
     mcstatus
   ];
 
+  # kde-plasma fix
   environment.sessionVariables = {
     "KWIN_DRM_DEVICES" = lib.mkDefault "/dev/dri/card1:/dev/dri/card2";
   };
@@ -74,20 +76,6 @@
         apply_gpu_optimisations = "accept-responsibility";
         gpu_device = 1;
         nv_powermizer_mode = 1;
-      };
-    };
-  };
-
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-    openFirewall = true;
-
-    settings = {
-      publish = {
-        # disable-publishing = false;
-        # publish-addresses = true;
-        # publish-workstation = true;
       };
     };
   };
