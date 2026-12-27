@@ -4,7 +4,7 @@
     role = "server";
 
     environmentFiles = [
-      config.age.secrets."brittle-hollow/minecraft".path
+      config.age.secrets."minecraft-frp".path
     ];
 
     settings = {
@@ -27,8 +27,8 @@
     25565
   ];
 
-  modules.services.agenix.secrets."minecraft" = {
-    file = "minecraft.age";
+  modules.services.agenix.secrets."minecraft-frp" = {
+    file = "brittle-hollow/frp-token.age";
     mode = "400";
   };
 }

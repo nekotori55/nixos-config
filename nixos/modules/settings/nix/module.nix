@@ -28,7 +28,7 @@ in {
         };
       nixPath = lib.mapAttrsToList (key: _: "${key}=flake:${key}") config.nix.registry;
 
-      package = pkgs.lix;
+      # package = pkgs.lix;
 
       # let me use pc on nix build
       daemonCPUSchedPolicy = "idle";

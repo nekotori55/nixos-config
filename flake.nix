@@ -54,5 +54,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:cachix/git-hooks.nix";
     };
+
+    nekotori55-space = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "git+https://github.com/nekotori55/nekotori55.space.git?ref=main&lfs=1";
+    };
   };
 }

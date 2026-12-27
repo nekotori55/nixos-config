@@ -2,7 +2,7 @@
   imports = [
     ./3xui.nix
     ./nginx.nix
-    ./website
+    ./website.nix
     ./foundry.nix
     ./minecraft-frp.nix
   ];
