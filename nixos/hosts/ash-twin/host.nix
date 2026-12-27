@@ -59,6 +59,7 @@
     qbittorrent
     btop
     cachix
+    mcstatus
   ];
 
   environment.sessionVariables = {
