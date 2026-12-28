@@ -61,6 +61,7 @@
     btop
     cachix
     mcstatus
+    jq
   ];
 
   # kde-plasma fix
