@@ -194,12 +194,12 @@
         ]
       },
       "locked": {
-        "lastModified": 1798500902,
+        "lastModified": 1798633976,
         "lfs": true,
-        "narHash": "sha256-w4TUx1gQcKWl9EEbQPIjgZ2QQv/9TC474ITR3t1IMIY=",
+        "narHash": "sha256-OBVGIZqzycQo55jrJl0iiB6Wai8NY//YmeCpsshyVKk=",
         "ref": "main",
-        "rev": "8cf50cd8bdaf735764b63d34423795e6e5087259",
-        "revCount": 4,
+        "rev": "705e57812523558850734c4cc69ec0fec5b1a7be",
+        "revCount": 12,
         "type": "git",
         "url": "https://github.com/nekotori55/nekotori55.space.git"
       },
