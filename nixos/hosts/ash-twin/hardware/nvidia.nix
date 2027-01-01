@@ -12,6 +12,10 @@
     "nvidia_drm.fbdev=1"
   ];
 
+  boot.extraModprobeConfig = ''
+    options nvidia NVreg_DynamicPowerManagement=0x00
+  '';
+
   hardware.nvidia = {
     modesetting.enable = true;
     open = true;
